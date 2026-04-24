@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Aaapi 🎂</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Segoe UI;
+background:linear-gradient(135deg,#ffb6d9,#ffd6a5);
+overflow-x:hidden;
+text-align:center;
+color:#fff;
+}
+
+/* Title */
+
+h1{
+margin-top: 40px;
+font-size: clamp(2rem, 6vw, 4rem);
+text-shadow: 2px 2px 10px  rgba(0,0,0,0.4);
+}
+
+/* Message box */
+
+.message{
+width: 70%;
+margin: auto;
+font-size: clamp(1rem, 2.5vw, 1.3rem);
+margin-top: 20px;
+}
+
+/* Button */
+
+button{
+margin-top:40px;
+padding:15px 35px;
+font-size:20px;
+border:none;
+border-radius:30px;
+background:#ff4da6;
+color:white;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.1);
+background:#ff1a8c;
+}
+
+/* Gallery */
+
+.gallery{
+margin-top:60px;
+display:flex;
+justify-content:center;
+gap:20px;
+flex-wrap:wrap;
+}
+
+.gallery img{
+    width: clamp(150px, 30vw, 200px);
+    height: clamp(150px, 30vw, 200px);
+    object-fit: cover;
+    border-radius: 20px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+    transition: 0.3s;
+}
+
+.gallery img:hover{
+transform:scale(1.1);
+}
+
+/* Balloons */
+
+.balloon{
+position:absolute;
+bottom:-100px;
+width:50px;
+height:70px;
+background:red;
+border-radius:50%;
+animation:float 8s infinite;
+}
+
+@keyframes float{
+
+0%{transform:translateY(0)}
+100%{transform:translateY(-120vh)}
+
+}
+
+/* Cake */
+
+.cake{
+font-size:120px;
+display:none;
+margin-top:40px;
+}
+
+/* Confetti */
+
+.confetti{
+position:fixed;
+width:10px;
+height:10px;
+background:yellow;
+top:-10px;
+animation:fall 4s linear infinite;
+}
+
+@keyframes fall{
+to{
+transform:translateY(100vh) rotate(720deg);
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>🎂 Happy Birthday Aaaaapi Rimshaa 🎂</h1>
+
+<div class="message" id="typing"></div>
+
+<button onclick="surprise()">Click for Surprise 🎁</button>
+
+<div class="cake" id="cake">🎂</div>
+
+<div class="gallery">
+
+<img src="pic1.jpeg">
+<img src="pic2.jpeg">
+<img src="pic3.jpeg">
+
+</div>
+
+<audio id="music" src="song.mp3"></audio>
+
+<script>
+
+/* Typing Message */
+
+let text = "Happy Birthday to the most wonderful sister in the world, my beloved Aapi Rimshaa. You are not just my sister but also my best friend and biggest support. May Allah bless you with happiness, success, and endless smiles. Today is your special day and you deserve all the love in the world. Happy Birthday once again! — From your loving brother Faisy ❤️";
+
+let i=0;
+
+function type(){
+
+if(i<text.length){
+
+document.getElementById("typing").innerHTML += text.charAt(i);
+
+i++;
+
+setTimeout(type,40);
+
+}
+
+}
+
+type();
+
+/* Surprise Function */
+
+function surprise(){
+
+document.getElementById("cake").style.display="block";
+
+document.getElementById("music").play();
+
+createConfetti();
+
+}
+
+/* Confetti */
+
+function createConfetti(){
+
+for(let i=0;i<120;i++){
+
+let confetti=document.createElement("div");
+
+confetti.className="confetti";
+
+confetti.style.left=Math.random()*100+"vw";
+
+confetti.style.backgroundColor="hsl("+Math.random()*360+",100%,50%)";
+
+confetti.style.animationDuration=(Math.random()*3+2)+"s";
+
+document.body.appendChild(confetti);
+
+}
+
+}
+
+/* Balloons */
+
+let balloonCount = window.innerWidth < 500 ? 10 : 20;
+for(let i=0;i<balloonCount;i++){
+    let balloon=document.createElement("div");
+    balloon.className="balloon";
+    balloon.style.left=Math.random()*100+"vw";
+    balloon.style.backgroundColor="hsl("+Math.random()*360+",100%,60%)";
+    balloon.style.animationDuration=(Math.random()*5+5)+"s";
+    document.body.appendChild(balloon);
+}
+
+</script>
+
+</body>
+</html>
